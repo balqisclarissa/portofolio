@@ -12,6 +12,9 @@ import {
 
 import { SiHtml5, SiCss, SiReact } from "react-icons/si";
 
+import figma1 from "../assets/projects/figma1.png";
+import figma2 from "../assets/projects/figma2.png";
+
 export const profile = {
   name: "Balqis Rahma Clarissa",
   role: "Informatics Student",
@@ -53,13 +56,13 @@ export const projects = [
     id: 2,
     title: "UI/UX Design for An Attendance Application",
     category: "UI/UX Design",
-    icon: "⌘",
     color: "cyan",
     description:
       "An attendance app called Attendify, designed using Figma.",
     details:
       "Penelitian mengenai pengaruh penanganan ketidakseimbangan kelas menggunakan Baseline, SMOTE, dan ADASYN pada klasifikasi BENIGN dan ATTACK.",
     tech: ["Figma"],
+    images: [figma1, figma2],
     prototype: "https://www.figma.com/proto/MkK1gFjCLyrXzFNf7Yb7VQ/ATTENDIFY?node-id=103-147&starting-point-node-id=103%3A147&t=dQNpjE5geY9VzVoA-1"
   },
   {
@@ -73,6 +76,19 @@ export const projects = [
     details:
       "Penelitian time-series forecasting untuk Bitcoin, Ethereum, dan Solana.",
     tech: ["PHP", "CSS"],
+    github: "https://github.com/balqisclarissa/tugas-pibiti"
+  },
+    {
+    id: 4,
+    title: "Hospital Website",
+    category: "Web Development",
+    icon: "◈",
+    color: "cyan",
+    description:
+      "A website for managing hospital operations.",
+    details:
+      "Penelitian time-series forecasting untuk Bitcoin, Ethereum, dan Solana.",
+    tech: ["PHP", "CSS", "JavaScript", "React JS"],
     github: "https://github.com/balqisclarissa/sistem-pengaduan"
   },
 ];
@@ -82,7 +98,7 @@ export const experiences = [
     type: "Education",
     title: "Informatics Student",
     place: "Universitas Pembangunan Nasional Veteran Jawa Timur",
-    date: "Current",
+    date: "2024 - Current",
     icon: GraduationCap
   },
   {

@@ -7,12 +7,11 @@ import {
 } from "motion/react";
 
 import {
-  X,
-  ArrowUpRight,
-  Code2
+  ArrowUpRight
 } from "lucide-react";
 
 import SectionHeading from "./SectionHeading";
+import ProjectModal from "./ProjectModal";
 import { projects } from "../data/content";
 
 function Projects() {
@@ -41,6 +40,7 @@ function Projects() {
         title="Featured Projects."
       />
 
+      {/* FILTER */}
       <div className="filter-row">
         {categories.map((category) => (
           <button
@@ -57,6 +57,7 @@ function Projects() {
         ))}
       </div>
 
+      {/* PROJECT GRID */}
       <div className="project-grid">
 
         <AnimatePresence mode="popLayout">
@@ -65,17 +66,32 @@ function Projects() {
               layout
               key={project.id}
               className="project-card glass-card"
+
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
+
               transition={{ duration: 0.3 }}
             >
 
-              <div className={`project-art ${project.color}`}>
-                <span>{project.icon}</span>
-                <p>{project.category}</p>
+              {/* PROJECT THUMBNAIL */}
+              <div className="project-art">
+
+                {project.images?.length > 0 ? (
+                  <img
+                    src={project.images[0]}
+                    alt={`${project.title} preview`}
+                    className="project-thumbnail"
+                  />
+                ) : (
+                  <div className="project-placeholder">
+                    {project.category}
+                  </div>
+                )}
+
               </div>
 
+              {/* PROJECT INFO */}
               <div className="project-body">
 
                 <p className="project-category">
@@ -86,12 +102,16 @@ function Projects() {
 
                 <p>{project.description}</p>
 
+                {/* TECH STACK */}
                 <div className="project-tags">
-                  {project.tech.map((tech) => (
-                    <span key={tech}>{tech}</span>
+                  {project.tech?.map((tech) => (
+                    <span key={tech}>
+                      {tech}
+                    </span>
                   ))}
                 </div>
 
+                {/* DETAILS BUTTON */}
                 <button
                   className="project-link"
                   onClick={() => setSelected(project)}
@@ -107,82 +127,14 @@ function Projects() {
 
       </div>
 
+      {/* PROJECT MODAL */}
       <AnimatePresence>
         {selected && (
-          <motion.div
-            className="modal-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelected(null)}
-          >
-
-            <motion.div
-              className="project-modal"
-              initial={{
-                opacity: 0,
-                scale: 0.9,
-                y: 20
-              }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-                y: 0
-              }}
-              exit={{
-                opacity: 0,
-                scale: 0.9
-              }}
-              onClick={(event) => event.stopPropagation()}
-            >
-
-              <button
-                className="modal-close"
-                onClick={() => setSelected(null)}
-                aria-label="Close project details"
-              >
-                <X />
-              </button>
-
-              <p className="eyebrow">
-                {selected.category}
-              </p>
-
-              <h2>{selected.title}</h2>
-
-              <p>{selected.details}</p>
-
-              <div className="project-tags">
-                {selected.tech.map((tech) => (
-                  <span key={tech}>{tech}</span>
-                ))}
-              </div>
-
-              {selected.github && (
-                <a
-                  className="button primary"
-                  href={selected.github}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Code2 size={17} />
-                  GitHub
-                </a>
-              )}
-
-              {selected.prototype && (
-                <a
-                  className="button primary"
-                  href={selected.prototype}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Code2 size={17} />
-                  Prototype
-                </a>
-              )}
-            </motion.div>
-          </motion.div>
+          <ProjectModal
+            key={selected.id}
+            project={selected}
+            onClose={() => setSelected(null)}
+          />
         )}
       </AnimatePresence>
 
